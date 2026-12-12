@@ -1,5 +1,7 @@
 # AGENTS.md · plucia-api
 
+As proprietárias editam todo o catálogo sem deploy. Inclua categorias, produtos, textos, preços, unidades, ordem, destaques, publicação e galerias nas regras de autorização e integridade. As imagens oficiais ficam no Vercel Blob privado. Textos de domínio e regras por tela estão em `plucia-app/.agents/docs/`.
+
 ## Contexto e pontos de entrada
 
 Esta é a API do catálogo da P’Lúcia Artesanatos, consumida por `plucia-app`. Visitantes leem apenas produtos publicados. As contas administrativas são individuais e concedidas às duas proprietárias. O trabalho inicial entrega documentação. Consulte o [plano](plans/implementacao.md), a [arquitetura e os contratos](docs/arquitetura-e-contratos.md) e o [README](../README.md).
@@ -16,6 +18,6 @@ Esta é a API do catálogo da P’Lúcia Artesanatos, consumida por `plucia-app`
 
 - Aplique Clean Code, SOLID, SRP, DRY, KISS e YAGNI. Priorize nomes de domínio, módulos pequenos, contratos explícitos e composição. Introduza abstrações quando houver uso concreto.
 - Mantenha TypeScript estrito e testes próximos ao código. Métricas obrigatórias de cobertura: exatamente 100% de statements, branches, functions e lines. Inclua arquivos executáveis desde o primeiro teste. Exclusões justificadas são para artefatos gerados, declarações sem execução e configurações sem lógica do domínio.
-- Após a última alteração de código, execute lint com zero avisos, Prettier em modo de verificação, typecheck, cobertura e build. Inspecione as quatro métricas do relatório. Nas mudanças de integração, rode também os fluxos afetados entre os dois repositórios.
+- Após a última alteração de código, execute `npm run check`, que reúne lint com zero avisos, Prettier, typecheck, cobertura e build. Inspecione as quatro métricas do relatório. Nas mudanças de integração, rode também os fluxos afetados entre os dois repositórios.
 - Atualize testes, documentação e README quando mudar comportamento, scripts, configuração ou contratos. Mantenha os comandos documentados alinhados ao `package.json` após o bootstrap.
 - Preserve os repositórios Hans como referência de leitura. Faça commits, pushes e deploys mediante autorização explícita. Trate credenciais, dados administrativos e arquivos de mídia privados como dados do ambiente.

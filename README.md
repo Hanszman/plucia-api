@@ -1,34 +1,36 @@
 # P’Lúcia Artesanatos · API
 
-API do catálogo de produtos artesanais da P’Lúcia. O serviço entrega produtos publicados para `plucia-app` e permite que as duas proprietárias gerenciem produtos e imagens com contas administrativas individuais.
+API do catálogo da P’Lúcia Artesanatos. O projeto prevê que as duas proprietárias gerenciem categorias, produtos, preços, unidades, textos, destaques e imagens com contas individuais. PostgreSQL guarda dados e metadados. Os arquivos oficiais ficam no Vercel Blob privado. [Vercel Blob](https://vercel.com/docs/vercel-blob)
 
-O repositório está na etapa de planejamento. Os scripts, variáveis e endpoints abaixo serão disponibilizados durante a implementação.
+A fundação executável contém o app Express, a rota de saúde e as ferramentas de desenvolvimento, build e qualidade. Catálogo, autenticação, Swagger, banco e mídia estão especificados para as etapas de implementação.
 
 ## Stack
 
-Node.js, TypeScript em modo estrito, Express, Prisma, PostgreSQL, Swagger/OpenAPI, JWT e Argon2id. Testes com Jest e Supertest. Validação com ESLint e Prettier. Deploy futuro em Vercel com PostgreSQL gerenciado e Vercel Blob proposto para as imagens.
+A fundação usa Node.js, TypeScript estrito, Express, Jest, Supertest, ESLint e Prettier. A implementação acrescentará Prisma, PostgreSQL, Swagger/OpenAPI, JWT, Argon2id e Vercel Blob. O deploy futuro será na Vercel.
 
-## Desenvolvimento local previsto
+## Desenvolvimento local
 
-1. Instale Node.js 24 LTS e npm 11 como base proposta. Use as versões fixadas no projeto após o bootstrap. Disponibilize PostgreSQL local ou via Docker, com bancos separados para desenvolvimento e testes.
-2. Após o scaffold e o versionamento do lockfile, execute `npm ci`. Copie `.env.example` para `.env` e configure `DATABASE_URL`, `JWT_SECRET`, `APP_ORIGIN=http://localhost:5173` e `PORT=3000`. Configure as credenciais de storage apenas no ambiente que usa o serviço. O teste de integração terá conexão de banco própria.
-3. Execute `npm run prisma:generate` e `npm run prisma:migrate:dev`. O seed de desenvolvimento será opcional com `npm run prisma:seed` e terá dados demonstrativos. Use `npm run prisma:admin:bootstrap` para provisionar cada conta por canal privado, conforme a documentação do script.
-4. Inicie com `npm run dev`. A API local ficará em `http://localhost:3000/api/v1`, com saúde em `/api/v1/health` e Swagger UI em `/docs`. O frontend usará um proxy local para a API.
+1. Com Node.js 24 e npm 11, execute `npm ci` e `npm run dev` na raiz de `plucia-api`. `npm run start:dev` é um atalho.
+2. Consulte `http://localhost:3000/api/v1/health`. Ajuste `PORT` em `.env` conforme `.env.example` se precisar de outra porta.
+3. Para executar a versão compilada, rode `npm run build` e `npm start` ou `npm run start:prod`.
 
 ## Testes e qualidade
 
-| Comando previsto          | Finalidade                                                                                                           |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `npm run test`            | Rodar testes unitários com Jest                                                                                      |
-| `npm run test:e2e`        | Rodar testes HTTP com Supertest e PostgreSQL isolado                                                                 |
-| `npm run test:coverage`   | Consolidar cobertura de código próprio em 100% de statements, branches, functions e lines, incluindo a execução HTTP |
-| `npm run lint`            | Aplicar ESLint com zero avisos                                                                                       |
-| `npm run format:check`    | Verificar a formatação com Prettier                                                                                  |
-| `npm run typecheck`       | Verificar TypeScript                                                                                                 |
-| `npm run prisma:validate` | Validar o schema Prisma                                                                                              |
-| `npm run build`           | Validar o build de produção                                                                                          |
+| Comando                 | Finalidade                                                                                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `npm run test`          | Rodar a suíte Jest, incluindo os testes HTTP                                                                         |
+| `npm run test:watch`    | Rodar Jest em modo de observação                                                                                     |
+| `npm run test:e2e`      | Rodar os testes HTTP em `test/` com Supertest                                                                        |
+| `npm run test:coverage` | Consolidar cobertura de código próprio em 100% de statements, branches, functions e lines, incluindo a execução HTTP |
+| `npm run lint`          | Aplicar ESLint com zero avisos                                                                                       |
+| `npm run lint:fix`      | Corrigir problemas de estilo que o ESLint consegue resolver automaticamente                                          |
+| `npm run format`        | Aplicar Prettier                                                                                                     |
+| `npm run format:check`  | Verificar a formatação com Prettier                                                                                  |
+| `npm run typecheck`     | Verificar TypeScript                                                                                                 |
+| `npm run build`         | Validar o build de produção                                                                                          |
+| `npm run check`         | Rodar lint, verificação de formato, cobertura, typecheck e build                                                     |
 
-O relatório HTML de cobertura ficará em `coverage/index.html`. A CI deve validar os scripts, aplicar migrações no PostgreSQL de testes e impedir entrega abaixo dos critérios.
+O relatório HTML fica em `coverage/index.html`. A cobertura atual mede a fundação com o teste HTTP de saúde. O entrypoint que abre a porta local é excluído da medição e validado com o comando de execução. Os scripts de banco e os testes HTTP com PostgreSQL isolado entram com a primeira migração.
 
 ## Documentação
 
